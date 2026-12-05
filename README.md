@@ -1,63 +1,208 @@
-# make-app-parser-api-ki
+<p align="center">
+  <a href="https://parser-api.micro-ki.de" target="_blank" rel="noopener noreferrer">
+    <img src="assets/icon.svg" width="90" height="90" alt="Parser API KI+ Logo">
+  </a>
+</p>
 
-Official [Make](https://www.make.com/) Custom App for [Parser API KI+](https://parser-api.micro-ki.de). It sends a business document to `https://parser-api.micro-ki.de` and returns a fixed, predictable JSON schema (`invoice.v1`, `creditnote.v1`, `deliverynote.v1`, `purchaseorder.v1`, `bankstatement.v1`, `cv.v1`). It also supports calculating a price quote, checking your credit balance, searching recent API usage, and making arbitrary authorized API calls.
+<h1 align="center">Parser API KI+ for Make</h1>
 
-- **Structured documents** (ZUGFeRD 1.0 & 2.x, Factur-X, XRechnung CII/UBL, Peppol BIS, EDIFACT INVOIC/DESADV, camt.052/053/054, SWIFT MT940/MT942) are parsed deterministically without AI at the single-file rate.
-- **Office documents and plain text** (`DOCX`, `ODT`, `TXT`) and **PDFs, scans, and photos** (`PDF`, `JPG`, `PNG`, `WEBP`, `TIFF`, `HEIC`) are extracted via OCR and AI hosted in the EU.
+<p align="center">
+  <b>Extract structured, validated JSON data from business documents with 100% static schema mapping in Make.</b>
+</p>
 
-The app definition in this repository is free and MIT-licensed. Parser API KI+ is a paid service: parsing real files spends prepaid credits from your account.
+<p align="center">
+  <a href="https://www.make.com/en/hq/app-invitation/14daf32a9d18de978f6d1a4d2a23c015"><img src="https://img.shields.io/badge/Make-Install%20Custom%20App-purple?style=flat-square&logo=make" alt="Install in Make"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="License: MIT"></a>
+  <a href="https://parser-api.micro-ki.de/doku#make"><img src="https://img.shields.io/badge/Docs-English%20%26%20German-00e8ff.svg?style=flat-square" alt="Documentation"></a>
+  <img src="https://img.shields.io/badge/AI%20Inference-EU%20Hosted%20(GDPR)-00ff41.svg?style=flat-square" alt="EU Hosted">
+  <img src="https://img.shields.io/badge/Schemas-invoice%20%7C%20creditnote%20%7C%20deliverynote%20%7C%20purchaseorder%20%7C%20bankstatement%20%7C%20cv-lightgrey.svg?style=flat-square" alt="Schemas">
+</p>
+
+---
+
+Official [Make](https://www.make.com/) Custom App for [Parser API KI+](https://parser-api.micro-ki.de). It sends business documents to `https://parser-api.micro-ki.de` and returns fixed, predictable JSON schemas (`invoice.v1`, `creditnote.v1`, `deliverynote.v1`, `purchaseorder.v1`, `bankstatement.v1`, `cv.v1`).
+
+- **Deterministic Fast Path:** Structured e-documents (ZUGFeRD 1.0 & 2.x, Factur-X, XRechnung CII/UBL, Peppol BIS, EDIFACT INVOIC/DESADV, camt.052/053/054, SWIFT MT940/MT942) are parsed deterministically without AI at lightning speed.
+- **EU-Hosted AI OCR:** Office documents (`DOCX`, `ODT`, `TXT`), scanned PDFs, and photos (`PDF`, `JPG`, `PNG`, `WEBP`, `TIFF`, `HEIC`) are processed via OCR and LLMs hosted entirely within the European Union (GDPR-compliant, no model training on customer data).
+- **100% Static Output Interface:** Every document type has a dedicated Make module with all schema pills pre-declared. You can map `Invoice number`, `IBAN`, `Totals`, `Lines[]`, etc. immediately—without having to run a sample document through Make first.
+
+The app definition and blueprints in this repository are free and [MIT-licensed](LICENSE). Parser API KI+ is a paid service; real document processing consumes prepaid credits from your account (no subscription required).
+
+---
+
+## Table of Contents
+
+- [Typical Automation Workflows](#typical-automation-workflows)
+- [Two Ways to Integrate in Make](#two-ways-to-integrate-in-make)
+- [Installation in Make](#installation-in-make)
+- [Connection & API Keys](#connection--api-keys)
+- [Modules](#modules)
+- [Quick Start](#quick-start)
+- [Working with Line Items & Arrays](#working-with-line-items--arrays)
+- [Public Sample Files for Free Testing](#public-sample-files-for-free-testing)
+- [Ready-to-Import Make Blueprints (HTTP v4)](#ready-to-import-make-blueprints-http-v4)
+- [Advanced Settings](#advanced-settings)
+- [Error Handling & Automatic Retries](#error-handling--automatic-retries)
+- [Timeout & Performance](#timeout--performance)
+- [Documentation & Links](#documentation--links)
+- [License & Support](#license--support)
+
+---
+
+## Typical Automation Workflows
+
+- 📥 **Accounts Payable & Invoicing:** Watch email attachments in **Gmail** or **Microsoft 365 / Outlook**, or monitor folders in **Google Drive**, **OneDrive**, or **Dropbox**. Parse incoming supplier invoices and write line items directly into QuickBooks, Xero, DATEV, Sage, SAP, Airtable, or Google Sheets.
+- 🔀 **Intelligent Document Router:** When documents arrive at a generic mailbox, catch mismatches using `error.detected_type` (for example, if a supplier sends a credit note or purchase order to the invoice address) and route them to the correct workflow branch automatically.
+- 🏦 **Automated Bank Reconciliation:** Read incoming account statements (whether as scanned PDF, XML camt.053, or SWIFT MT940), extract `transactions[]` with their booking dates, reference IDs, and counterparties, and match them against open invoices in your ERP or CRM.
+- 👥 **HR & Applicant Tracking (ATS):** Ingest candidate resumes and parse structured candidate data (contact information, work experience, education, skills, languages) into Notion, Airtable, or Personio.
+- 📦 **Supply Chain & Logistics:** Parse delivery notes and purchase orders to verify shipped line items against expected order items.
+
+---
+
+## Two Ways to Integrate in Make
+
+| Feature | Custom App Modules *(Recommended)* | Turnkey Blueprints (HTTP v4) |
+| --- | --- | --- |
+| **Best for** | Building custom Make scenarios from scratch | Turnkey jumpstart with full error handling |
+| **Setup** | [Install via 1-click invite link](#installation-in-make) | Import `.make.json` into scenario canvas |
+| **Field Mapping** | **100% static pills** (instant autocomplete in mapping drawer) | Pre-mapped HTTP response formulas |
+| **Routing & Retries** | Configured via native Make router & error directives | 6-route router (`ok`, `human`, `credits`, `wait`, `unusable`, `other`) pre-built |
+| **Prerequisites** | Free Custom App installation | Standard Make HTTP module (built-in) |
+
+---
 
 ## Installation in Make
 
-Install the app directly in your Make organization via the official invite link:
+Install the custom app into your Make organization via the official invite link:
 
 👉 **[Install Parser API KI+ in Make](https://www.make.com/en/hq/app-invitation/14daf32a9d18de978f6d1a4d2a23c015)**
 
+Once accepted, **Parser API KI+** appears in the Make module drawer with all document and account modules ready to use.
+
+---
+
 ## Connection & API Keys
 
-Create a **Parser API KI+** connection in Make and paste your API key without the `Bearer` prefix:
+Add a **Parser API KI+** module to your scenario, click **Add Connection**, and paste your API key without the `Bearer` prefix:
 
-| Key | Use |
-| --- | --- |
-| `pak_live_…` | Live key from your [Parser API KI+ account](https://parser-api.micro-ki.de/account/zugang). Parsing real files spends credits. New to Parser API KI+? [Get the Starter Package](https://parser-api.micro-ki.de/starten) (prepaid credits, no subscription). |
-| `pak_test_X0001` | Public sandbox key. Ignores the uploaded file, runs no AI, spends `0` credits, and always returns the official sample JSON for the chosen endpoint. Use it to build and test scenarios free of charge. |
+| Key | Usage & Cost | Description |
+| --- | --- | --- |
+| `pak_live_…` | **Live account** (Spends credits) | Your production API key from the [Parser API KI+ Dashboard](https://parser-api.micro-ki.de/account/zugang). Parsing real files spends prepaid credits. Need credits? [Get the Starter Package](https://parser-api.micro-ki.de/starten) (pay-as-you-go, no recurring subscription). |
+| `pak_test_X0001` | **Public Sandbox** (`0` credits, free) | Public test key. Ignores uploaded file content, executes no AI inference, spends **`0` credits**, and instantly returns the official reference sample JSON for the chosen endpoint. Ideal for building and testing workflows. |
 
-Saving or editing a connection validates the key against `GET /api/v1/account` (`0` credits) and displays the account email address next to the connection name. The server host is fixed so your API key is only ever sent to `parser-api.micro-ki.de`.
+> **Security & Validation:** Saving a connection automatically verifies the key against `GET /api/v1/account` (`0` credits) and displays your account email address beside the connection name. The server host is strictly pinned to `https://parser-api.micro-ki.de` so credentials are never transmitted elsewhere.
+
+---
 
 ## Modules
 
-Each document type has its own module so Make provides a **100% static output interface** in the mapping dialog immediately—without requiring a test run with a real file first.
+### Document Parsing (Actions)
 
-| Group | Module | Endpoint | Output | English Spec |
-| --- | --- | --- | --- | --- |
-| **Documents** | **Parse an invoice** | `POST /api/v1/invoice` | Fixed schema `invoice.v1` | [PDF](https://parser-api.micro-ki.de/doku/rechnung.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/rechnung.en.md) |
-| **Documents** | **Parse a credit note** | `POST /api/v1/credit-note` | Fixed schema `creditnote.v1` | [PDF](https://parser-api.micro-ki.de/doku/gutschrift.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/gutschrift.en.md) |
-| **Documents** | **Parse a delivery note** | `POST /api/v1/delivery-note` | Fixed schema `deliverynote.v1` | [PDF](https://parser-api.micro-ki.de/doku/lieferschein.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/lieferschein.en.md) |
-| **Documents** | **Parse a purchase order** | `POST /api/v1/purchase-order` | Fixed schema `purchaseorder.v1` | [PDF](https://parser-api.micro-ki.de/doku/bestellung.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/bestellung.en.md) |
-| **Documents** | **Parse a bank statement** | `POST /api/v1/bank-statement` | Fixed schema `bankstatement.v1` | [PDF](https://parser-api.micro-ki.de/doku/kontoauszug.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/kontoauszug.en.md) |
-| **Documents** | **Parse a CV** | `POST /api/v1/cv` | Fixed schema `cv.v1` | [PDF](https://parser-api.micro-ki.de/doku/lebenslauf.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/lebenslauf.en.md) |
-| **Account** | **Get a quote** | `POST /api/v1/quote` | Calculates what parsing the file would cost (`0` credits) | [PDF](https://parser-api.micro-ki.de/doku/make.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/make.en.md) |
-| **Account** | **Get an account** | `GET /api/v1/account` | Credit balance, available credits, alert threshold (`0` credits) | [PDF](https://parser-api.micro-ki.de/doku/make.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/make.en.md) |
-| **Account** | **Search usage entries** | `GET /api/v1/usage` | Search module iterating over `entries[]` from today and yesterday (up to 50, newest first) | [PDF](https://parser-api.micro-ki.de/doku/make.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/make.en.md) |
-| **Other** | **Make an API call** | `/api/v1/…` | Arbitrary authorized call to `parser-api.micro-ki.de` (fixed host) | [PDF](https://parser-api.micro-ki.de/doku/make.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/make.en.md) |
+Each document type has its own specialized module so Make renders a **100% static output interface** in the mapping dialog immediately:
+
+| Module | Endpoint | Output Schema | English Spec |
+| --- | --- | --- | --- |
+| **Parse an invoice** | `POST /api/v1/invoice` | Fixed schema `invoice.v1` | [PDF](https://parser-api.micro-ki.de/doku/rechnung.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/rechnung.en.md) |
+| **Parse a credit note** | `POST /api/v1/credit-note` | Fixed schema `creditnote.v1` | [PDF](https://parser-api.micro-ki.de/doku/gutschrift.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/gutschrift.en.md) |
+| **Parse a delivery note** | `POST /api/v1/delivery-note` | Fixed schema `deliverynote.v1` | [PDF](https://parser-api.micro-ki.de/doku/lieferschein.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/lieferschein.en.md) |
+| **Parse a purchase order** | `POST /api/v1/purchase-order` | Fixed schema `purchaseorder.v1` | [PDF](https://parser-api.micro-ki.de/doku/bestellung.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/bestellung.en.md) |
+| **Parse a bank statement** | `POST /api/v1/bank-statement` | Fixed schema `bankstatement.v1` | [PDF](https://parser-api.micro-ki.de/doku/kontoauszug.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/kontoauszug.en.md) |
+| **Parse a CV** | `POST /api/v1/cv` | Fixed schema `cv.v1` | [PDF](https://parser-api.micro-ki.de/doku/lebenslauf.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/lebenslauf.en.md) |
+
+### Account & Usage
+
+| Module | Endpoint | Type | Description |
+| --- | --- | --- | --- |
+| **Get a quote** | `POST /api/v1/quote` | Action | Calculates the exact credit cost, billable units, kind, and detected page count before parsing (`0` credits spent). |
+| **Get an account** | `GET /api/v1/account` | Action | Returns your current credit balance, available credits, low-credit alert thresholds, and email (`0` credits spent). |
+| **Search usage entries** | `GET /api/v1/usage` | Search | Iterates over usage records from today and yesterday (up to 50 calls, newest first). Filterable by document type. |
+
+### Universal REST
+
+| Module | Endpoint | Description |
+| --- | --- | --- |
+| **Make an API call** | `/api/v1/…` | Performs an authorized request to any current or future endpoint on `parser-api.micro-ki.de` (fixed host protection). |
+
+---
 
 ## Quick Start
 
-1. Add a module that outputs a file, for example **Gmail > Watch Attachments**, **Google Drive > Download a File**, or **HTTP > Download a file**.
-2. Add a **Parser API KI+** parse module (for example **Parse an invoice**) and map **File** (`data`) and **File name** (`fileName`, including the file extension such as `invoice.pdf`).
-3. Run the scenario or map the static output pills (`Invoice number`, `Amount due`, `IBAN`, `Lines`, `Confidence`, `Warnings`, etc.) into the next module.
+1. **Get the File:** Add an initial trigger/module that provides a binary file, e.g.:
+   - **Gmail > Watch Attachments**
+   - **Google Drive > Download a File**
+   - **Dropbox / OneDrive > Download a File**
+   - **HTTP > Download a file**
+2. **Add Parser API KI+:** Insert the appropriate parse module (e.g. **Parse an invoice**).
+3. **Map the File:** Map the binary data and file name from the source module:
+   - **File:** `Data` (`{{1.data}}`)
+   - **File name:** `File name` (`{{1.fileName}}`, including the extension such as `invoice.pdf`)
+4. **Map the Output Pills:** Drag and drop the pre-populated output pills into your target app (e.g. `Invoice number`, `Issue date`, `Amount due`, `Supplier Name`, `IBAN`).
+5. **Run & Test:** Test the scenario using your live key or the free sandbox key `pak_test_X0001`.
 
-### Public Sample Files for Testing
+---
 
-To test a scenario with **HTTP > Download a file** without connecting your own mailbox or drive, use one of the synthetic sample files in [`samples/`](samples/) of this repository:
+## Working with Line Items & Arrays
 
-- Invoice (hybrid ZUGFeRD/Factur-X PDF): `https://raw.githubusercontent.com/Micro-KI/make-app-parser-api-ki/main/samples/invoice.pdf`
-- Invoice (XRechnung XML): `https://raw.githubusercontent.com/Micro-KI/make-app-parser-api-ki/main/samples/invoice.xml`
-- Credit note (PDF): `https://raw.githubusercontent.com/Micro-KI/make-app-parser-api-ki/main/samples/credit-note.pdf`
-- Delivery note (PDF): `https://raw.githubusercontent.com/Micro-KI/make-app-parser-api-ki/main/samples/delivery-note.pdf`
-- Purchase order (PDF): `https://raw.githubusercontent.com/Micro-KI/make-app-parser-api-ki/main/samples/purchase-order.pdf`
-- Bank statement (PDF): `https://raw.githubusercontent.com/Micro-KI/make-app-parser-api-ki/main/samples/bank-statement.pdf`
-- CV (PDF): `https://raw.githubusercontent.com/Micro-KI/make-app-parser-api-ki/main/samples/cv.pdf`
+Documents such as invoices, delivery notes, and bank statements contain repeating item arrays (`lines[]` or `transactions[]`).
+
+To process these items individually in Make:
+
+```
+[ Download File ] ➔ [ Parse an invoice ] ➔ [ Flow Control: Iterator ] ➔ [ Target App: Create Record ]
+                                                    │
+                                      Array: `body.lines[]`
+```
+
+1. Insert Make's native **Flow Control > Iterator** module directly after the parse module.
+2. In the **Array** field of the Iterator, select the `lines[]` (or `transactions[]`) pill from the parse module.
+3. In subsequent modules (e.g. *Google Sheets > Add a Row* or *ERP > Create Invoice Item*), map individual item pills from the Iterator:
+   - `Description` / `Name`
+   - `Quantity` & `Unit`
+   - `Unit price (net)`
+   - `Total amount (net / gross)`
+   - `VAT rate (%)`
+4. *(Optional)* Use a **Flow Control > Array Aggregator** or **Text Aggregator** after the loop to summarize processed items back into a single bundle or email body.
+
+---
+
+## Public Sample Files for Free Testing
+
+You can build and test end-to-end Make scenarios immediately without connecting external mailboxes or spending credits. Use **HTTP > Download a file** with one of these public synthetic sample files:
+
+| Document Type | Format | Sample Download URL |
+| --- | --- | --- |
+| **Invoice** (Hybrid e-invoice) | ZUGFeRD / Factur-X PDF | `https://raw.githubusercontent.com/Micro-KI/make-app-parser-api-ki/main/samples/invoice.pdf` |
+| **Invoice** (Pure XML) | XRechnung CII XML | `https://raw.githubusercontent.com/Micro-KI/make-app-parser-api-ki/main/samples/invoice.xml` |
+| **Credit Note** | PDF Scan | `https://raw.githubusercontent.com/Micro-KI/make-app-parser-api-ki/main/samples/credit-note.pdf` |
+| **Delivery Note** | PDF Scan | `https://raw.githubusercontent.com/Micro-KI/make-app-parser-api-ki/main/samples/delivery-note.pdf` |
+| **Purchase Order** | PDF Scan | `https://raw.githubusercontent.com/Micro-KI/make-app-parser-api-ki/main/samples/purchase-order.pdf` |
+| **Bank Statement** | Multi-page PDF | `https://raw.githubusercontent.com/Micro-KI/make-app-parser-api-ki/main/samples/bank-statement.pdf` |
+| **CV / Resume** | English PDF CV | `https://raw.githubusercontent.com/Micro-KI/make-app-parser-api-ki/main/samples/cv.pdf` |
+
+Combine these sample URLs with the sandbox key `pak_test_X0001` for 100% free offline development.
+
+---
+
+## Ready-to-Import Make Blueprints (HTTP v4)
+
+Prefer a production-grade, turnkey scenario without wiring router branches or retry routines by hand? Import one of our ready-to-run Make blueprints from [`blueprints/`](blueprints/):
+
+| Document Type | Blueprint File | Key Features Included |
+| --- | --- | --- |
+| **Invoice** | [`parser-api-ki-invoice.make.json`](blueprints/parser-api-ki-invoice.make.json) | 6-branch router (`ok`, `human`, `credits`, `wait`, `unusable`, `other`), 100% pre-mapped invoice schema fields, 60s auto-retry, optional support |
+| **Credit Note** | [`parser-api-ki-credit-note.make.json`](blueprints/parser-api-ki-credit-note.make.json) | Full credit note schema mapping (`preceding_number`, positive line totals, totals), review queue, auto-retry |
+| **Delivery Note** | [`parser-api-ki-delivery-note.make.json`](blueprints/parser-api-ki-delivery-note.make.json) | Delivery lines (`quantity`, `unit`), sender, recipient, auto-retry |
+| **Purchase Order** | [`parser-api-ki-purchase-order.make.json`](blueprints/parser-api-ki-purchase-order.make.json) | Buyer, seller, order items, lines, totals, auto-retry |
+| **Bank Statement** | [`parser-api-ki-bank-statement.make.json`](blueprints/parser-api-ki-bank-statement.make.json) | Statement period, opening/closing balances, full transaction array (`CRDT`/`DBIT`), auto-retry |
+| **CV / Resume** | [`parser-api-ki-cv.make.json`](blueprints/parser-api-ki-cv.make.json) | Person contact data (`email`, `phone`), experience, education, skills, certifications, auto-retry |
+
+### How to Import into Make:
+1. In Make, create a new scenario, open the **`...` (More)** menu in the bottom toolbar, and select **Import Blueprint**.
+2. Upload the desired `.make.json` file.
+3. Under **Credentials** on the parse module (`[2]`), select or add your **API Key Auth** keychain (`Authorization: Bearer pak_live_...` or test key `Bearer pak_test_X0001`). Select the same keychain on the retry module (`[1002]`).
+4. Read the **Scenario Notes** (purple sticky note markers on the canvas and in Make's Notes drawer) for details on attaching your target system or configuring alerts.
+
+---
 
 ## Advanced Settings
 
@@ -65,37 +210,60 @@ Toggle **Show advanced settings** at the bottom of a parse or quote module to co
 
 | Setting | Parameter | Available in | Effect |
 | --- | --- | --- | --- |
-| **Read lines with OCR** | `linesOcr` (Boolean, default `false`) | **Parse an invoice**, **Get a quote** | Sends `X-Parser-Lines: ocr`. For hybrid ZUGFeRD or Factur-X PDFs in the `MINIMUM` or `BASIC WL` profile whose XML contains header and total amounts but no line items (`warnings` contains `xml_without_lines`). The AI reads line items and missing fields from the visible page while keeping all XML header and total values intact. Billed at the per-page PDF-OCR rate. |
-| **Force fresh read** | `force` (Boolean, default `false`) | All **Parse** modules, **Get a quote** | Sends `X-Parser-Force: 1`. Skips the cached response from the last 15 minutes and runs a fresh parse (spending credits again). On hybrid ZUGFeRD/Factur-X PDFs, skips the embedded XML and reads the visible page via OCR (`xml_forced_ocr`). In **Get a quote**, calculates the price of a fresh parse (`0` credits). |
-| **Idempotency key** | `idempotencyKey` (Text, optional) | All **Parse** modules | Sends `Idempotency-Key` (`8` to `128` characters: `A–Z`, `a–z`, `0–9`, `.`, `_`, `-`). Leave empty to send no header; identical files are still deduplicated automatically via their SHA-256 hash for 15 minutes at `0` credits. If set, use a unique value per file that stays identical across retries; reusing the same key for a different file returns `409 idempotency_key_conflict`. |
+| **Read lines with OCR** | `linesOcr` (Boolean, default `false`) | **Parse an invoice**, **Get a quote** | Sends `X-Parser-Lines: ocr`. For hybrid ZUGFeRD or Factur-X PDFs in the `MINIMUM` or `BASIC WL` profile whose embedded XML contains totals but no line items (`warnings` contains `xml_without_lines`). The AI reads line items from the visible page while preserving XML header and total values intact. Billed at the per-page PDF-OCR rate. |
+| **Force fresh read** | `force` (Boolean, default `false`) | All **Parse** modules, **Get a quote** | Sends `X-Parser-Force: 1`. Bypasses the 15-minute server cache and forces a fresh extraction (spending credits again). On hybrid ZUGFeRD/Factur-X PDFs, skips the embedded XML and reads the visible page via OCR (`xml_forced_ocr`). In **Get a quote**, calculates the price of a fresh parse (`0` credits). |
+| **Idempotency key** | `idempotencyKey` (Text, optional) | All **Parse** modules | Sends `Idempotency-Key` (`8` to `128` characters: `A–Z`, `a–z`, `0–9`, `.`, `_`, `-`). **Leave empty for automatic deduplication:** identical files uploaded within 15 minutes are cached by SHA-256 hash at `0` credits. When set, provide a unique key per file that remains identical across retries; reusing the key for a different file returns `409 idempotency_key_conflict`. |
+
+---
 
 ## Error Handling & Automatic Retries
 
-All API errors return the HTTP status code, the stable snake_case `error.code`, the English `error.message`, and—when a document was sent to the wrong endpoint—the `detected_type` hint:
+All API responses include the HTTP status code, stable snake_case `error.code`, descriptive English `error.message`, and—when a document was sent to the wrong endpoint—the `detected_type` hint:
 
-- **Automatic Retry (`RateLimitError` / `ConnectionError`):** `429 rate_limited`, `409 parse_in_progress` (identical file currently being processed), `409 account_busy`, and transient `5xx` errors. Make pauses the scenario and retries automatically.
-- **Immediate Stop (`RuntimeError`, not retried):** `401`, `402 insufficient_credits`, `409 idempotency_key_conflict`, `413 document_too_large`, `415`, `422` (`not_an_invoice`, `unsupported_document_type`, etc.), and `500 account_corrupt` / `capture_corrupt`.
+- **Automatic Scenario Retries (`RateLimitError` / `ConnectionError`):**
+  - `429 rate_limited` (exceeded requests per minute or concurrent parses)
+  - `409 parse_in_progress` (the identical file is currently being processed by another worker)
+  - `409 account_busy` (transient lock contention while reserving credits)
+  - `502` / `503` / `504` and transient `500` server errors
+  Make automatically pauses and retries execution according to your scenario error directives.
+- **Immediate Failure (`RuntimeError`, not retried):**
+  - `401` (invalid or missing API key)
+  - `402 insufficient_credits` (credit balance too low; no AI is executed)
+  - `409 idempotency_key_conflict` (idempotency key reused with a different file)
+  - `413 document_too_large` / `415` (unsupported format or empty payload)
+  - `422` (`not_an_invoice`, `unsupported_document_type`, `page_limit_exceeded`, `password_protected`)
+  - `500 account_corrupt` / `capture_corrupt`
 
-## Timeout (280 Seconds)
+---
+
+## Timeout & Performance
 
 The app configures a **280-second (`280,000 ms`) HTTP timeout** via [`src/general/common.json`](src/general/common.json) and [`src/general/base.iml.json`](src/general/base.iml.json) (`"timeout": "{{common.timeout}}"`), matching the 270-second server processing budget of Parser API KI+:
-- **Structured files** (ZUGFeRD, Factur-X, XRechnung, EDIFACT, camt, MT940) finish in `< 2 s`.
-- **PDFs, scans, and photos** (up to 20 pages / 15 MB) have the full 280-second window for OCR and AI extraction.
 
-## Documentation
+- **Structured E-Invoices & Statements** (ZUGFeRD, Factur-X, XRechnung, EDIFACT, camt, MT940): Processed in **`< 2 seconds`** deterministically.
+- **Scanned Multi-Page PDFs & Images** (up to 20 pages / 15 MB): Complete OCR and AI extraction within the full 280-second window.
 
-- **English Make Integration Guide:** [PDF](https://parser-api.micro-ki.de/doku/make.en.pdf) · [Markdown](https://parser-api.micro-ki.de/doku/make.en.md)
-- **English Endpoint Specifications (full field tables, examples, warnings & error codes):**
+---
+
+## Documentation & Links
+
+- **Make Integration Guide (English):** [PDF Download](https://parser-api.micro-ki.de/doku/make.en.pdf) · [Markdown](https://parser-api.micro-ki.de/doku/make.en.md)
+- **Detailed Endpoint Specifications (English tables, examples & error codes):**
   - Invoice (`invoice.v1`): [PDF](https://parser-api.micro-ki.de/doku/rechnung.en.pdf) · [Markdown](https://parser-api.micro-ki.de/doku/rechnung.en.md)
   - Credit Note (`creditnote.v1`): [PDF](https://parser-api.micro-ki.de/doku/gutschrift.en.pdf) · [Markdown](https://parser-api.micro-ki.de/doku/gutschrift.en.md)
   - Delivery Note (`deliverynote.v1`): [PDF](https://parser-api.micro-ki.de/doku/lieferschein.en.pdf) · [Markdown](https://parser-api.micro-ki.de/doku/lieferschein.en.md)
   - Purchase Order (`purchaseorder.v1`): [PDF](https://parser-api.micro-ki.de/doku/bestellung.en.pdf) · [Markdown](https://parser-api.micro-ki.de/doku/bestellung.en.md)
   - Bank Statement (`bankstatement.v1`): [PDF](https://parser-api.micro-ki.de/doku/kontoauszug.en.pdf) · [Markdown](https://parser-api.micro-ki.de/doku/kontoauszug.en.md)
   - CV (`cv.v1`): [PDF](https://parser-api.micro-ki.de/doku/lebenslauf.en.pdf) · [Markdown](https://parser-api.micro-ki.de/doku/lebenslauf.en.md)
-- [Development and schema generator](docs/development.md)
-- [Parser API KI+ online API reference](https://parser-api.micro-ki.de/doku#make) (German page with English downloads)
-- [Make integration overview](https://parser-api.micro-ki.de/make)
+- **Platform Reference:**
+  - [Parser API KI+ Web Documentation](https://parser-api.micro-ki.de/doku#make)
+  - [Make Integration Landing Page](https://parser-api.micro-ki.de/make)
+  - [Apps SDK Development & Generator](docs/development.md)
 
-## License
+---
 
-[MIT](LICENSE). The license covers this Make app definition, not the Parser API KI+ service.
+## License & Support
+
+- **App License:** [MIT](LICENSE) — The MIT license covers this Make Custom App and the blueprints. Parser API KI+ is a commercial web service.
+- **Issues & Contributions:** Report bugs or suggest improvements in [GitHub Issues](https://github.com/Micro-KI/make-app-parser-api-ki/issues).
+- **Security Inquiries:** For vulnerability disclosures, please review [SECURITY.md](https://github.com/Micro-KI/n8n-nodes-parser-api-ki/blob/main/SECURITY.md) or contact `support@micro-ki.de`.
