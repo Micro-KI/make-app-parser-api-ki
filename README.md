@@ -18,6 +18,10 @@
   <img src="https://img.shields.io/badge/Schemas-invoice%20%7C%20creditnote%20%7C%20deliverynote%20%7C%20purchaseorder%20%7C%20bankstatement%20%7C%20cv-3d4a56.svg?style=flat-square" alt="Schemas">
 </p>
 
+<p align="center">
+  <sub>🇩🇪 <b>Deutschsprachige Dokumentation &amp; Blueprints:</b> <a href="https://parser-api.micro-ki.de/make">Make-Integration (/make)</a> · <a href="https://parser-api.micro-ki.de/doku/make.de.md">Handbuch DE (.md)</a> · <a href="https://parser-api.micro-ki.de/doku/make.de.pdf">Handbuch DE (.pdf)</a> · <a href="https://parser-api.micro-ki.de/doku#make">API-Doku (DE/EN)</a></sub>
+</p>
+
 ---
 
 Official [Make](https://www.make.com/) Custom App for [Parser API KI+](https://parser-api.micro-ki.de). It sends business documents to `https://parser-api.micro-ki.de` and returns fixed, predictable JSON schemas (`invoice.v1`, `creditnote.v1`, `deliverynote.v1`, `purchaseorder.v1`, `bankstatement.v1`, `cv.v1`).
@@ -87,7 +91,7 @@ Add a **Parser API KI+** module to your scenario, click **Add Connection**, and 
 
 | Key | Usage & Cost | Description |
 | --- | --- | --- |
-| `pak_live_…` | **Live account** (Spends credits) | Your production API key from the [Parser API KI+ Dashboard](https://parser-api.micro-ki.de/account/zugang). Parsing real files spends prepaid credits. Need credits? [Get the Starter Package](https://parser-api.micro-ki.de/starten) (pay-as-you-go, no recurring subscription). |
+| `pak_live_…` | **Live account** (Spends credits) | Your production API key from the [Parser API KI+ Dashboard](https://parser-api.micro-ki.de/account/zugang). Parsing real files spends prepaid credits. Need credits? [Get the Starter Package](https://parser-api.micro-ki.de/starten) (German web checkout · pay-as-you-go, no recurring subscription). |
 | `pak_test_X0001` | **Public Sandbox** (`0` credits, free) | Public test key. Ignores uploaded file content, executes no AI inference, spends **`0` credits**, and instantly returns the official reference sample JSON for the chosen endpoint. Ideal for building and testing workflows. |
 
 > **Security & Validation:** Saving a connection automatically verifies the key against `GET /api/v1/account` (`0` credits) and displays your account email address beside the connection name. The server host is strictly pinned to `https://parser-api.micro-ki.de` so credentials are never transmitted elsewhere.
@@ -100,14 +104,14 @@ Add a **Parser API KI+** module to your scenario, click **Add Connection**, and 
 
 Each document type has its own specialized module so Make renders a **100% static output interface** in the mapping dialog immediately:
 
-| Module | Endpoint | Output Schema | English Spec |
+| Module | Endpoint | Output Schema | Specification (EN / DE) |
 | --- | --- | --- | --- |
-| **Parse an invoice** | `POST /api/v1/invoice` | Fixed schema `invoice.v1` | [PDF](https://parser-api.micro-ki.de/doku/rechnung.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/rechnung.en.md) |
-| **Parse a credit note** | `POST /api/v1/credit-note` | Fixed schema `creditnote.v1` | [PDF](https://parser-api.micro-ki.de/doku/gutschrift.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/gutschrift.en.md) |
-| **Parse a delivery note** | `POST /api/v1/delivery-note` | Fixed schema `deliverynote.v1` | [PDF](https://parser-api.micro-ki.de/doku/lieferschein.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/lieferschein.en.md) |
-| **Parse a purchase order** | `POST /api/v1/purchase-order` | Fixed schema `purchaseorder.v1` | [PDF](https://parser-api.micro-ki.de/doku/bestellung.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/bestellung.en.md) |
-| **Parse a bank statement** | `POST /api/v1/bank-statement` | Fixed schema `bankstatement.v1` | [PDF](https://parser-api.micro-ki.de/doku/kontoauszug.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/kontoauszug.en.md) |
-| **Parse a CV** | `POST /api/v1/cv` | Fixed schema `cv.v1` | [PDF](https://parser-api.micro-ki.de/doku/lebenslauf.en.pdf) · [MD](https://parser-api.micro-ki.de/doku/lebenslauf.en.md) |
+| **Parse an invoice** | `POST /api/v1/invoice` | Fixed schema `invoice.v1` | [EN](https://parser-api.micro-ki.de/doku/rechnung.en.md) ([PDF](https://parser-api.micro-ki.de/doku/rechnung.en.pdf)) · [DE](https://parser-api.micro-ki.de/doku/rechnung.de.md) ([PDF](https://parser-api.micro-ki.de/doku/rechnung.de.pdf)) |
+| **Parse a credit note** | `POST /api/v1/credit-note` | Fixed schema `creditnote.v1` | [EN](https://parser-api.micro-ki.de/doku/gutschrift.en.md) ([PDF](https://parser-api.micro-ki.de/doku/gutschrift.en.pdf)) · [DE](https://parser-api.micro-ki.de/doku/gutschrift.de.md) ([PDF](https://parser-api.micro-ki.de/doku/gutschrift.de.pdf)) |
+| **Parse a delivery note** | `POST /api/v1/delivery-note` | Fixed schema `deliverynote.v1` | [EN](https://parser-api.micro-ki.de/doku/lieferschein.en.md) ([PDF](https://parser-api.micro-ki.de/doku/lieferschein.en.pdf)) · [DE](https://parser-api.micro-ki.de/doku/lieferschein.de.md) ([PDF](https://parser-api.micro-ki.de/doku/lieferschein.de.pdf)) |
+| **Parse a purchase order** | `POST /api/v1/purchase-order` | Fixed schema `purchaseorder.v1` | [EN](https://parser-api.micro-ki.de/doku/bestellung.en.md) ([PDF](https://parser-api.micro-ki.de/doku/bestellung.en.pdf)) · [DE](https://parser-api.micro-ki.de/doku/bestellung.de.md) ([PDF](https://parser-api.micro-ki.de/doku/bestellung.de.pdf)) |
+| **Parse a bank statement** | `POST /api/v1/bank-statement` | Fixed schema `bankstatement.v1` | [EN](https://parser-api.micro-ki.de/doku/kontoauszug.en.md) ([PDF](https://parser-api.micro-ki.de/doku/kontoauszug.en.pdf)) · [DE](https://parser-api.micro-ki.de/doku/kontoauszug.de.md) ([PDF](https://parser-api.micro-ki.de/doku/kontoauszug.de.pdf)) |
+| **Parse a CV** | `POST /api/v1/cv` | Fixed schema `cv.v1` | [EN](https://parser-api.micro-ki.de/doku/lebenslauf.en.md) ([PDF](https://parser-api.micro-ki.de/doku/lebenslauf.en.pdf)) · [DE](https://parser-api.micro-ki.de/doku/lebenslauf.de.md) ([PDF](https://parser-api.micro-ki.de/doku/lebenslauf.de.pdf)) |
 
 ### Account & Usage
 
@@ -247,14 +251,16 @@ The app configures a **280-second (`280,000 ms`) HTTP timeout** via [`src/genera
 
 ## Documentation & Links
 
-- **Make Integration Guide (English):** [PDF Download](https://parser-api.micro-ki.de/doku/make.en.pdf) · [Markdown](https://parser-api.micro-ki.de/doku/make.en.md)
-- **Detailed Endpoint Specifications (English tables, examples & error codes):**
-  - Invoice (`invoice.v1`): [PDF](https://parser-api.micro-ki.de/doku/rechnung.en.pdf) · [Markdown](https://parser-api.micro-ki.de/doku/rechnung.en.md)
-  - Credit Note (`creditnote.v1`): [PDF](https://parser-api.micro-ki.de/doku/gutschrift.en.pdf) · [Markdown](https://parser-api.micro-ki.de/doku/gutschrift.en.md)
-  - Delivery Note (`deliverynote.v1`): [PDF](https://parser-api.micro-ki.de/doku/lieferschein.en.pdf) · [Markdown](https://parser-api.micro-ki.de/doku/lieferschein.en.md)
-  - Purchase Order (`purchaseorder.v1`): [PDF](https://parser-api.micro-ki.de/doku/bestellung.en.pdf) · [Markdown](https://parser-api.micro-ki.de/doku/bestellung.en.md)
-  - Bank Statement (`bankstatement.v1`): [PDF](https://parser-api.micro-ki.de/doku/kontoauszug.en.pdf) · [Markdown](https://parser-api.micro-ki.de/doku/kontoauszug.en.md)
-  - CV (`cv.v1`): [PDF](https://parser-api.micro-ki.de/doku/lebenslauf.en.pdf) · [Markdown](https://parser-api.micro-ki.de/doku/lebenslauf.en.md)
+- **Make Integration Guides:**
+  - English: [PDF](https://parser-api.micro-ki.de/doku/make.en.pdf) · [Markdown](https://parser-api.micro-ki.de/doku/make.en.md)
+  - Deutsch: [PDF](https://parser-api.micro-ki.de/doku/make.de.pdf) · [Markdown](https://parser-api.micro-ki.de/doku/make.de.md)
+- **Detailed Endpoint Specifications (English & German):**
+  - Invoice (`invoice.v1`): [EN (.md)](https://parser-api.micro-ki.de/doku/rechnung.en.md) · [EN (.pdf)](https://parser-api.micro-ki.de/doku/rechnung.en.pdf) | [DE (.md)](https://parser-api.micro-ki.de/doku/rechnung.de.md) · [DE (.pdf)](https://parser-api.micro-ki.de/doku/rechnung.de.pdf)
+  - Credit Note (`creditnote.v1`): [EN (.md)](https://parser-api.micro-ki.de/doku/gutschrift.en.md) · [EN (.pdf)](https://parser-api.micro-ki.de/doku/gutschrift.en.pdf) | [DE (.md)](https://parser-api.micro-ki.de/doku/gutschrift.de.md) · [DE (.pdf)](https://parser-api.micro-ki.de/doku/gutschrift.de.pdf)
+  - Delivery Note (`deliverynote.v1`): [EN (.md)](https://parser-api.micro-ki.de/doku/lieferschein.en.md) · [EN (.pdf)](https://parser-api.micro-ki.de/doku/lieferschein.en.pdf) | [DE (.md)](https://parser-api.micro-ki.de/doku/lieferschein.de.md) · [DE (.pdf)](https://parser-api.micro-ki.de/doku/lieferschein.de.pdf)
+  - Purchase Order (`purchaseorder.v1`): [EN (.md)](https://parser-api.micro-ki.de/doku/bestellung.en.md) · [EN (.pdf)](https://parser-api.micro-ki.de/doku/bestellung.en.pdf) | [DE (.md)](https://parser-api.micro-ki.de/doku/bestellung.de.md) · [DE (.pdf)](https://parser-api.micro-ki.de/doku/bestellung.de.pdf)
+  - Bank Statement (`bankstatement.v1`): [EN (.md)](https://parser-api.micro-ki.de/doku/kontoauszug.en.md) · [EN (.pdf)](https://parser-api.micro-ki.de/doku/kontoauszug.en.pdf) | [DE (.md)](https://parser-api.micro-ki.de/doku/kontoauszug.de.md) · [DE (.pdf)](https://parser-api.micro-ki.de/doku/kontoauszug.de.pdf)
+  - CV (`cv.v1`): [EN (.md)](https://parser-api.micro-ki.de/doku/lebenslauf.en.md) · [EN (.pdf)](https://parser-api.micro-ki.de/doku/lebenslauf.en.pdf) | [DE (.md)](https://parser-api.micro-ki.de/doku/lebenslauf.de.md) · [DE (.pdf)](https://parser-api.micro-ki.de/doku/lebenslauf.de.pdf)
 - **Platform Reference:**
   - [Micro-KI+ Platform & Product Overview](https://micro-ki.de)
   - [Parser API KI+ Web Documentation](https://parser-api.micro-ki.de/doku#make)
