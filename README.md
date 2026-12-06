@@ -13,9 +13,9 @@
 <p align="center">
   <a href="https://www.make.com/en/hq/app-invitation/14daf32a9d18de978f6d1a4d2a23c015"><img src="https://img.shields.io/badge/Make-Install%20Custom%20App-purple?style=flat-square&logo=make" alt="Install in Make"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="License: MIT"></a>
-  <a href="https://parser-api.micro-ki.de/doku#make"><img src="https://img.shields.io/badge/Docs-English%20%26%20German-00e8ff.svg?style=flat-square" alt="Documentation"></a>
-  <img src="https://img.shields.io/badge/AI%20Inference-EU%20Hosted%20(GDPR)-00ff41.svg?style=flat-square" alt="EU Hosted">
-  <img src="https://img.shields.io/badge/Schemas-invoice%20%7C%20creditnote%20%7C%20deliverynote%20%7C%20purchaseorder%20%7C%20bankstatement%20%7C%20cv-lightgrey.svg?style=flat-square" alt="Schemas">
+  <a href="https://parser-api.micro-ki.de/doku#make"><img src="https://img.shields.io/badge/Docs-English%20%26%20German-007a8a.svg?style=flat-square" alt="Documentation"></a>
+  <img src="https://img.shields.io/badge/AI%20Inference-EU%20Hosted%20(GDPR)-0b7a2f.svg?style=flat-square" alt="EU Hosted">
+  <img src="https://img.shields.io/badge/Schemas-invoice%20%7C%20creditnote%20%7C%20deliverynote%20%7C%20purchaseorder%20%7C%20bankstatement%20%7C%20cv-3d4a56.svg?style=flat-square" alt="Schemas">
 </p>
 
 ---
@@ -256,6 +256,7 @@ The app configures a **280-second (`280,000 ms`) HTTP timeout** via [`src/genera
   - Bank Statement (`bankstatement.v1`): [PDF](https://parser-api.micro-ki.de/doku/kontoauszug.en.pdf) · [Markdown](https://parser-api.micro-ki.de/doku/kontoauszug.en.md)
   - CV (`cv.v1`): [PDF](https://parser-api.micro-ki.de/doku/lebenslauf.en.pdf) · [Markdown](https://parser-api.micro-ki.de/doku/lebenslauf.en.md)
 - **Platform Reference:**
+  - [Micro-KI+ Platform & Product Overview](https://micro-ki.de)
   - [Parser API KI+ Web Documentation](https://parser-api.micro-ki.de/doku#make)
   - [Make Integration Landing Page](https://parser-api.micro-ki.de/make)
   - [Apps SDK Development & Generator](docs/development.md)
